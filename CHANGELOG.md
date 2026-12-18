@@ -4,6 +4,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Security
+
+- `engines` now requires Node.js 26.15.1 or newer, and setup stops with a message on older versions, because Node.js 26.0.0 through 26.15.0 have CVE-2026-143945. Control Deck runs on the Node.js installed on the Mac.
+
 ## [1.2.1] - 2026-10-28
 
 Fixes security advisories in the dashboard and MCP server dependencies, lists the agents Control Deck works with in the docs and on the Connect page, and clears the dashboard lint errors.
