@@ -18,6 +18,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `bitwig_arrange_launcher_clips` restores record-arm on the tracks that were armed, matched by name. Saving the bank slot could arm a different track after the bank scrolled during the print.
 - A request that runs past its time limit now ends with `Timed out:` from the bridge. The bridge drops the rest of that request, stops the transport and restores record-arm when the request had changed them, and closes a browser the request opened. The client waits slightly past that deadline so this error is what the caller sees.
 
+### Security
+
+- `engines` stays at Node.js 20 or newer but excludes 26.0.0 through 26.15.0, which have CVE-2026-143945, and setup stops on those versions with a message asking to upgrade to 26.15.1 or newer. Control Deck runs on the Node.js installed on the Mac.
+
 ## [1.2.1] - 2026-10-28
 
 Fixes security advisories in the dashboard and MCP server dependencies, lists the agents Control Deck works with in the docs and on the Connect page, and clears the dashboard lint errors.
