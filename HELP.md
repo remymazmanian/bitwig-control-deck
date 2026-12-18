@@ -39,7 +39,7 @@ It is not a remote-control surface, a preset manager, or a cloud service. It is 
 |---|---|
 | macOS | 13 Ventura or newer (Apple silicon and Intel) |
 | Bitwig Studio | 6.x (Controller API 18) |
-| Node.js | 20 or newer |
+| Node.js | 20 or newer, except 26.0.0 through 26.15.0 (upgrade those to 26.15.1 or newer) |
 | Xcode Command Line Tools | optional — only for the MIDI auto-detect helper and the wrapper app |
 
 The macOS-specific parts are the service autostart (launchd), the MIDI auto-detect helper (CoreMIDI), the wrapper app (WebKit), and the plug-in scanner's folder paths. The core — the controller script, the MCP server, the UDP protocol, and the dashboard — is platform-neutral, because Bitwig's controller API and Node.js both run everywhere. **Linux and Windows are not supported yet**, but the port is well understood and modestly sized; see [PORTING.md](PORTING.md) if you'd like to help.
