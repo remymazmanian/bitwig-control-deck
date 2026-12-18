@@ -61,10 +61,12 @@ if (/\/(Downloads|Desktop)\//.test(`${root}/`) && !args.has("--allow-any-locatio
   process.exit(1);
 }
 
-const nodeMajor = Number(process.versions.node.split(".")[0]);
-if (nodeMajor < 20) {
+// Matches engines in package.json: Node.js 26.15.1 or newer (CVE-2026-143945 is fixed in 26.15.1).
+const [nodeMajor, nodeMinor, nodePatch] = process.versions.node.split(".").map(Number);
+const nodeTooOld = nodeMajor < 26 || (nodeMajor === 26 && (nodeMinor < 15 || (nodeMinor === 15 && nodePatch < 1)));
+if (nodeTooOld) {
   console.log(`
-  This app needs Node.js 20 or newer; you have ${process.versions.node}.
+  This app needs Node.js 26.15.1 or newer; you have ${process.versions.node}.
   Download the LTS installer from https://nodejs.org and run setup again.
 `);
   process.exit(1);
