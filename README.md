@@ -48,7 +48,7 @@ Everything runs on your machine and binds only to loopback addresses. Nothing is
 
 - **macOS 13 Ventura or newer** (Apple silicon and Intel) — macOS is the only supported platform today. The core is platform-neutral and a Linux/Windows port is well-scoped; see [PORTING.md](PORTING.md).
 - Bitwig Studio 6 (Controller API 18)
-- Node.js 20+
+- Node.js 20+ (not 26.0.0 through 26.15.0)
 - Xcode Command Line Tools (optional — only for the MIDI auto-detect helper and the wrapper app)
 
 Full documentation — component descriptions, Bitwig setup, the complete MCP tool reference, troubleshooting, and uninstall — lives in [HELP.md](HELP.md).
